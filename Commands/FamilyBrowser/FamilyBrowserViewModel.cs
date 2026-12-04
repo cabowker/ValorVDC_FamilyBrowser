@@ -49,6 +49,14 @@ public partial class FamilyBrowserViewModel : ObservableObject
     public string VersionString =>
         "v" + (Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "?");
 
+    // Used by XAML to conditionally show the placement-active banner vs. the full overlay.
+    public bool IsRevit2024 { get; } =
+#if NETFRAMEWORK
+        true;
+#else
+        false;
+#endif
+
     [ObservableProperty]
     private bool _isPlacingFamily;
 
@@ -123,6 +131,7 @@ public partial class FamilyBrowserViewModel : ObservableObject
     [RelayCommand]
     private void Refresh()
     {
+        IsPlacingFamily = false;
         IsLoading = true;
         _loadEvent.Raise();
     }
@@ -130,6 +139,7 @@ public partial class FamilyBrowserViewModel : ObservableObject
     [RelayCommand]
     private void ToggleConfigureMode()
     {
+        IsPlacingFamily = false;
         IsConfigureMode = !IsConfigureMode;
         if (!IsConfigureMode)
             RebuildBrowseCategories();
@@ -164,6 +174,7 @@ public partial class FamilyBrowserViewModel : ObservableObject
     [RelayCommand]
     private void CancelConfigure()
     {
+        IsPlacingFamily = false;
         IsConfigureMode = false;
         IsLoading = true;
         _loadEvent.Raise();
@@ -173,7 +184,11 @@ public partial class FamilyBrowserViewModel : ObservableObject
     private void PlaceElement(FamilyBrowserTypeItem item)
     {
         if (item == null) return;
-        _placeHandler.SymbolId  = item.SymbolId;
+        // Clear any lingering placement state (R24 non-blocking path leaves the tint on
+        // until the next user action — clicking a new tile is one of those actions).
+        IsPlacingFamily = false;
+        PlacingFamilyName = "";
+        _placeHandler.SymbolId   = item.SymbolId;
         _placeHandler.OnStarted  = () => { IsPlacingFamily = true;  PlacingFamilyName = item.DisplayName; };
         _placeHandler.OnFinished = () => { IsPlacingFamily = false; PlacingFamilyName = ""; };
         _placeEvent.Raise();

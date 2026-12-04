@@ -1,0 +1,16 @@
+﻿az claeStep 1 — Login to Azure (only needed once per session)
+
+az clear
+
+az login
+
+Using CommandPromt and change version number
+
+"C:\Users\christopherbowker\source\repos\BimTools\SignTool\sign.bat" "C:\Users\christopherbowker\source\repos\BimTools\BimToolsInstaller\bin\Release\BimTools-27.0.13.msi"
+
+cd C:\Users\christopherbowker\source\repos\BimTools
+
+
+
+Family Browser
+C:\Users\christopherbowker\source\repos\BimTools\SignTool\sign.bat "C:\Users\christopherbowker\source\repos\ValorVDC_FamilyBrowser\Installer\bin\Release\ValorVDC_FamilyBrowser_1.1.0.msi"

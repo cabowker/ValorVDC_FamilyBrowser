@@ -15,6 +15,7 @@ setlocal
 ::       bin\Release R25\ValorVDC_FamilyBrowser.dll
 ::       bin\Release R26\ValorVDC_FamilyBrowser.dll
 ::       bin\Release R27\ValorVDC_FamilyBrowser.dll
+::     each with FileVersion = Version.props ProductVersion + ".0" (checked below)
 ::
 :: Output:
 ::   Installer\bin\Release\ValorVDC_FamilyBrowser_<version>.msi
@@ -37,7 +38,27 @@ if not exist "%WIX_BIN%\candle.exe" (
 )
 echo WiX bin: %WIX_BIN%
 
-:: ── 2. Verify output DLLs exist ─────────────────────────────────────────────
+:: ── 2. Read the version from Version.props ─────────────────────────────────
+:: Version.props is the one place the version is set: the DLLs, PackageContents.xml,
+:: the MSI's ProductVersion and its file name all take it from here.
+set "PRODUCT_VERSION="
+for /f "usebackq delims=" %%v in (`powershell -NoProfile -Command "(Select-Xml -Path 'Version.props' -XPath '//ProductVersion' | Select-Object -First 1).Node.InnerText.Trim()"`) do set "PRODUCT_VERSION=%%v"
+if not defined PRODUCT_VERSION (
+    echo ERROR: No ProductVersion found in Version.props.
+    popd & exit /b 1
+)
+:: MSI versions are three numbers (major.minor.build); Windows Installer ignores a fourth.
+echo(%PRODUCT_VERSION%| findstr /r /x "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*" >nul || (
+    echo ERROR: Version.props has "%PRODUCT_VERSION%". Use three numbers, e.g. 1.1.2.
+    popd & exit /b 1
+)
+echo.
+echo Product version: %PRODUCT_VERSION%  ^(from Version.props^)
+
+:: ── 3. Verify output DLLs exist and were built at this version ──────────────
+:: Catches bumping Version.props without rebuilding every configuration: the MSI
+:: would say the new version but install old DLLs (this shipped 1.1.0 binaries
+:: for Revit 2025-2027 inside the 1.1.1 MSI).
 echo.
 echo Verifying output DLLs...
 for %%V in (R24 R25 R26 R27) do (
@@ -46,16 +67,33 @@ for %%V in (R24 R25 R26 R27) do (
         echo        Run Build.bat first to compile plugin DLLs for all Revit versions.
         popd & exit /b 1
     )
-    echo   bin\Release %%V\ValorVDC_FamilyBrowser.dll  OK
+    for /f "usebackq delims=" %%f in (`powershell -NoProfile -Command "(Get-Item 'bin\Release %%V\ValorVDC_FamilyBrowser.dll').VersionInfo.FileVersion"`) do (
+        if not "%%f"=="%PRODUCT_VERSION%.0" (
+            echo ERROR: bin\Release %%V\ValorVDC_FamilyBrowser.dll is version %%f, Version.props says %PRODUCT_VERSION%.
+            echo        Rebuild "Release %%V" ^(Build.bat or Rider^) so the DLL carries the new version.
+            popd & exit /b 1
+        )
+    )
+    echo   bin\Release %%V\ValorVDC_FamilyBrowser.dll  %PRODUCT_VERSION%  OK
 )
 
-:: ── 3. Read version from Version.props ──────────────────────────────────────
-for /f "tokens=3 delims=><" %%v in (
-    'findstr /i "ProductVersion" Version.props'
-) do set "PRODUCT_VERSION=%%v"
-
+:: ── 3b. Stamp the version into PackageContents.xml ──────────────────────────
+:: The bundle manifest carries its own AppVersion / FriendlyVersion / ComponentEntry Version.
+:: Only those attribute values are replaced: the rest of the file is left byte-for-byte as is
+:: (no BOM, same line endings), so git only shows a change when the version really changed.
 echo.
-echo Product version: %PRODUCT_VERSION%
+echo Stamping PackageContents.xml with version %PRODUCT_VERSION%...
+powershell -NoProfile -Command ^
+    "$ErrorActionPreference = 'Stop';" ^
+    "$p = Join-Path '%SCRIPT_DIR%' 'PackageContents.xml';" ^
+    "$q = [char]34;" ^
+    "$text = [IO.File]::ReadAllText($p);" ^
+    "$new = $text -creplace '(?<=\s)(AppVersion|FriendlyVersion|Version)=\x22[^\x22]*\x22', ('$1=' + $q + '%PRODUCT_VERSION%' + $q);" ^
+    "if ($new -ne $text) { [IO.File]::WriteAllText($p, $new, (New-Object Text.UTF8Encoding $false)) }"
+if errorlevel 1 (
+    echo ERROR: Failed to update PackageContents.xml version.
+    popd & exit /b 1
+)
 
 :: ── 4. Build the MSI ────────────────────────────────────────────────────────
 echo.

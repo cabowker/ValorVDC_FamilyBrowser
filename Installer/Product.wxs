@@ -20,7 +20,9 @@
 
         <Property Id="ARPURLINFOABOUT" Value="https://www.valorvdc.com/" />
 
-        <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+        <WixVariable Id="WixUILicenseRtf"  Value="License.rtf" />
+        <WixVariable Id="WixUIBannerBmp"   Value="Bitmaps\banner.bmp" />
+        <WixVariable Id="WixUIDialogBmp"   Value="Bitmaps\dialog.bmp" />
 
         <Feature Id="ProductFeature" Title="ValorVDC Family Browser" Level="1">
             <ComponentGroupRef Id="BundleComponents" />

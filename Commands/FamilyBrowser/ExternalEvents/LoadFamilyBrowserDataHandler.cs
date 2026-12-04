@@ -46,6 +46,8 @@ public class LoadFamilyBrowserDataHandler : IExternalEventHandler
                 .OfClass(typeof(FamilySymbol))
                 .Cast<FamilySymbol>()
                 .Where(s => s.Category != null && s.Family != null)
+                // Balusters, callout heads, profiles etc. can never be placed on their own.
+                .Where(s => !FamilyPlacementRules.IsNeverPlaceable(s.Category))
                 .ToList();
 
             var categories = symbols

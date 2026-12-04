@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ValorVDC Family Browser — Help</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 20px; color: #222; }
+        h1   { color: #1A4E6E; border-bottom: 2px solid #B3D8F5; padding-bottom: 8px; }
+        h2   { color: #1A4E6E; margin-top: 32px; }
+        h3   { color: #333; margin-top: 20px; }
+        a    { color: #1A7EC8; }
+        code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; font-size: 0.9em; }
+        .note     { background: #EAF4FB; border-left: 4px solid #2196F3; padding: 10px 14px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+        .step     { display: flex; gap: 14px; align-items: flex-start; margin: 10px 0; }
+        .step num { background: #1A4E6E; color: white; border-radius: 50%; width: 24px; height: 24px; min-width: 24px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; }
+        table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+        th    { background: #1A4E6E; color: white; padding: 8px 12px; text-align: left; }
+        td    { border: 1px solid #ddd; padding: 8px 12px; }
+        tr:nth-child(even) td { background: #f9f9f9; }
+        footer { margin-top: 48px; border-top: 1px solid #ddd; padding-top: 16px; font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+
+<h1>ValorVDC Family Browser</h1>
+<p><strong>Version 1.1.0</strong> &nbsp;|&nbsp; Free Revit Plugin by <a href="https://www.valorvdc.com" target="_blank">ValorVDC</a>
+&nbsp;|&nbsp; Supports Revit 2024 · 2025 · 2026 · 2027</p>
+
+<div class="note">
+    <strong>Privacy:</strong> This plugin does not collect, transmit, or store any personal data.
+    All settings are saved locally — either inside your Revit project file or in a user profile
+    folder on your machine. No internet connection is required to use the palette.
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Overview</h2>
+<p>Family Browser adds a dockable palette to Revit that lets you browse, search, and place any
+family type loaded in the current project — without opening the Properties panel or typing in
+the Type Selector. Click a tile to immediately start placing that family type in the model.</p>
+
+<ul>
+    <li>Thumbnail preview for each family type</li>
+    <li>Instant search / filter by family or type name</li>
+    <li>Configurable — choose exactly which categories and types appear</li>
+    <li>Settings saved per-project or per-user account</li>
+    <li>Visual indicator while a placement command is active</li>
+    <li>Free, no license key required</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>System Requirements</h2>
+<table>
+    <tr><th>Item</th><th>Requirement</th></tr>
+    <tr><td>Revit version</td><td>2024, 2025, 2026, or 2027</td></tr>
+    <tr><td>Operating system</td><td>Windows 10 or Windows 11 (64-bit)</td></tr>
+    <tr><td>Privileges</td><td>Administrator (required for installation)</td></tr>
+    <tr><td>Internet</td><td>Not required after installation</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Installation</h2>
+
+<div class="step"><num>1</num><div>Download <code>ValorVDC_FamilyBrowser_1.1.0.msi</code> from the Autodesk App Store.</div></div>
+<div class="step"><num>2</num><div>Right-click the MSI and choose <strong>Run as administrator</strong>, or double-click it if you already have an admin account.</div></div>
+<div class="step"><num>3</num><div>Follow the installer prompts and accept the license agreement.</div></div>
+<div class="step"><num>4</num><div>Start Revit. The <strong>Family Browser</strong> button will appear in the <strong>Add-Ins</strong> tab under the <strong>Family Tools</strong> panel.</div></div>
+
+<div class="note">
+    The plugin installs to <code>C:\ProgramData\Autodesk\ApplicationPlugins\ValorVDC_FamilyBrowser.bundle\</code>
+    and loads automatically for all supported Revit versions on this machine.
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Getting Started</h2>
+
+<h3>Opening the palette</h3>
+<p>Click <strong>Family Browser</strong> in the <strong>Add-Ins</strong> tab. The palette docks like any
+other Revit panel — you can float it, dock it left or right, or pin it alongside the Properties panel.
+Click the button again to hide it.</p>
+
+<h3>Placing a family</h3>
+<p>Open a Revit project. The palette loads all family types available in that model. Click any tile
+to immediately start placing that family type — the placement command stays active so you can click
+multiple times to place several instances. Press <strong>ESC</strong> when you are done placing.</p>
+
+<p>While the placement command is active:</p>
+<ul>
+    <li><strong>Revit 2025–2027:</strong> The palette turns light blue until you press ESC.</li>
+    <li><strong>Revit 2024:</strong> A blue banner appears at the top of the palette.</li>
+</ul>
+
+<h3>Searching</h3>
+<p>Type in the search box at the top of the palette to filter by family name or type name. The list
+updates as you type.</p>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Configuring the Palette</h2>
+
+<div class="step"><num>1</num><div>Click the <strong>⚙ Setup</strong> button at the top-right of the palette.</div></div>
+<div class="step"><num>2</num><div>Expand categories with the <strong>▶</strong> toggle and check/uncheck individual family types.</div></div>
+<div class="step"><num>3</num><div>Use <strong>All</strong> and <strong>None</strong> to quickly select an entire category.</div></div>
+<div class="step"><num>4</num><div>Choose <strong>Save to: This Project</strong> to store settings in the Revit file (shared with teammates) or <strong>Save to: My Account</strong> to apply the same settings across all your projects.</div></div>
+<div class="step"><num>5</num><div>Click <strong>Save to Project</strong> or <strong>Save to My Account</strong> to apply.</div></div>
+
+<div class="note">
+    <strong>Project settings</strong> are stored in extensible storage inside the <code>.rvt</code> file —
+    they travel with the model and are visible to all team members who have the plugin installed.<br/>
+    <strong>User settings</strong> are stored in <code>%AppData%\ValorVDC\FamilyBrowser\</code> on your machine.
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Uninstalling</h2>
+<p>Go to <strong>Windows Settings → Apps</strong> (or <strong>Control Panel → Programs and Features</strong>),
+find <strong>ValorVDC Family Browser</strong>, and click <strong>Uninstall</strong>. All plugin files
+are removed automatically. User settings stored in <code>%AppData%\ValorVDC\FamilyBrowser\</code>
+are not removed and can be deleted manually if desired.</p>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Troubleshooting</h2>
+
+<table>
+    <tr><th>Symptom</th><th>Solution</th></tr>
+    <tr>
+        <td>Button not visible in Add-Ins tab after install</td>
+        <td>Make sure you installed as Administrator. Restart Revit. Check that no other version of the plugin is installed in <code>C:\ProgramData\Autodesk\Revit\Addins\</code> from a previous release.</td>
+    </tr>
+    <tr>
+        <td>Palette shows "Open a project to load the palette"</td>
+        <td>Open or create a Revit project. The palette loads family data from the active model.</td>
+    </tr>
+    <tr>
+        <td>No families appear after loading</td>
+        <td>Click <strong>⚙ Setup</strong> and use <strong>All</strong> to make all categories visible, then save.</td>
+    </tr>
+    <tr>
+        <td>Version shown in palette is older than installed MSI</td>
+        <td>An older installation may exist in <code>C:\ProgramData\Autodesk\Revit\Addins\&lt;year&gt;\</code>. Delete any <code>ValorVDC_FamilyBrowser.*</code> files there and restart Revit.</td>
+    </tr>
+    <tr>
+        <td>Blue tint / banner does not appear while placing (Revit 2024)</td>
+        <td>This is a known Revit 2024 API limitation. A blue banner at the top of the palette is shown instead of the full background tint.</td>
+    </tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<h2>Support</h2>
+<p>For questions, bug reports, or feature requests:</p>
+<ul>
+    <li>Visit <a href="https://www.valorvdc.com" target="_blank">www.valorvdc.com</a></li>
+    <li>Open an issue on <a href="https://github.com/cabowker/ValorVDC_FamilyBrowser/issues" target="_blank">GitHub</a></li>
+    <li>Email us via the contact form on the ValorVDC website</li>
+</ul>
+
+<footer>
+    ValorVDC Family Browser is a free plugin by ValorVDC — a Disabled Veteran-owned company
+    providing Revit families and plugins for MEP engineering and construction.
+    &copy; 2026 ValorVDC. All rights reserved.
+    &nbsp;|&nbsp; <a href="https://www.valorvdc.com/terms/">Privacy Policy &amp; Terms</a>
+</footer>
+
+</body>
+</html>

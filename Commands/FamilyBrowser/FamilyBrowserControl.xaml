@@ -355,6 +355,31 @@
                 <TextBlock Text="Loading…" FontSize="10" Foreground="#7B6A00" />
             </Border>
 
+            <!-- R24 placement banner — shown only on Revit 2024 (net48) where the full
+                 background overlay cannot be used because placement is non-blocking -->
+            <Border Background="#B3D8F5" Padding="6,4">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsPlacingFamily}" Value="True" />
+                                    <Condition Binding="{Binding IsRevit2024}"     Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="#1A4E6E"
+                           HorizontalAlignment="Center">
+                    <Run Text="📌  Placing: " />
+                    <Run Text="{Binding PlacingFamilyName}" />
+                    <Run Text="   —   press ESC to finish" Foreground="#2A6A8A" />
+                </TextBlock>
+            </Border>
+
         </StackPanel>
 
         <!-- ══════════ BROWSE VIEW ══════════ -->
@@ -431,11 +456,24 @@
             </StackPanel>
         </ScrollViewer>
 
-        <!-- Blue tint overlay while placement is active — IsHitTestVisible=False lets clicks through -->
+        <!-- Full-palette blue tint while placement is active (R25+) — IsHitTestVisible=False lets clicks through -->
         <Border Grid.Row="2"
                 Background="#55B3D8F5"
-                IsHitTestVisible="False"
-                Visibility="{Binding IsPlacingFamily, Converter={StaticResource BoolVis}}">
+                IsHitTestVisible="False">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsPlacingFamily}" Value="True" />
+                                <Condition Binding="{Binding IsRevit2024}"     Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Bottom"
                        Margin="0,0,0,8" FontSize="10" FontWeight="SemiBold"
                        Foreground="#1A4E6E">

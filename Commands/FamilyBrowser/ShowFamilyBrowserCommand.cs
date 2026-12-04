@@ -30,12 +30,16 @@ public class ShowFamilyBrowserCommand : IExternalCommand
             assembly.Location,
             typeof(ShowFamilyBrowserCommand).FullName)
         {
-            ToolTip = "Show or hide the Family Browser palette.",
+            ToolTip            = "Show or hide the Family Browser palette.",
+            LongDescription    = "Opens a dockable palette to browse, search, and place any family loaded in the current project. Configure which categories and types appear, then click any tile to place.",
         };
 
         if (icon != null)
             buttonData.LargeImage = icon;
 
-        panel.AddItem(buttonData);
+        var button = (PushButton)panel.AddItem(buttonData);
+        button.SetContextualHelp(new ContextualHelp(
+            ContextualHelpType.Url,
+            "https://www.valorvdc.com/help/family-browser/"));
     }
 }
